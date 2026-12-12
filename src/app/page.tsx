@@ -1,69 +1,119 @@
-import Image from "next/image";
+import { Suspense } from "react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
+import { CommandPalette } from "@/components/command/CommandPalette";
+import { TelemetryStrip } from "@/components/home/TelemetryStrip";
+import { Navbar } from "@/components/layout/Navbar";
+import { StudioFooter } from "@/components/layout/StudioFooter";
+import { CompatibilityMatrix } from "@/components/plugins/CompatibilityMatrix";
+import { HomepageSandboxSection } from "@/components/preview/HomepageSandboxSection";
+import { StudioExperienceProvider } from "@/components/studio/StudioExperienceProvider";
+import { siteConfig } from "@/config/site";
+import { getStudioPlugins } from "@/lib/api/plugins";
 
-export default function Home() {
+async function StudioShell() {
+  const { plugins, telemetry } = await getStudioPlugins();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <StudioExperienceProvider plugins={plugins}>
+      <Navbar />
+      <CommandPalette />
+
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-20 pt-12 sm:px-6 sm:pt-16">
+        <section className="tactile-panel max-w-3xl rounded-2xl p-6 sm:p-8">
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/12 px-3 py-1 font-minecraft text-xs tracking-wide text-emerald-300">
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>Paper · Purpur · Folia Open-Source Studio</span>
+          </div>
+
+          <h1 className="mt-5 text-3xl font-semibold tracking-tight text-white sm:text-5xl sm:leading-[1.1]">
+            High-craft Minecraft plugins engineered for modern server runtimes.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+            {siteConfig.studioName} builds zero-bloat, region-safe open-source
+            plugins with native Paper Dialogs, Adventure MiniMessage feedback,
+            and clean asynchronous storage.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href={siteConfig.modrinthProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-emerald-400/50 bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition hover:bg-emerald-400"
+            >
+              <span>Browse on Modrinth</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+            <a
+              href={siteConfig.githubProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#11131B] px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-white/25 hover:bg-[#181B26]"
+            >
+              <span>Explore GitHub Source</span>
+            </a>
+            <a
+              href={siteConfig.discordInviteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-purple-500/35 bg-purple-500/10 px-4 py-2 text-sm font-medium text-purple-200 transition hover:border-purple-400/55 hover:bg-purple-500/20"
+            >
+              <span>Join Discord</span>
+            </a>
+          </div>
+        </section>
+
+        <TelemetryStrip telemetry={telemetry} />
+
+        <CompatibilityMatrix
+          referenceNowMs={telemetry.fetchedAtMs}
+          usingFallbackData={telemetry.usingFallbackData}
+          modrinthUsername={siteConfig.modrinthUsername}
+          githubUsername={siteConfig.githubUsername}
+        />
+
+        <HomepageSandboxSection />
       </main>
+
+      <StudioFooter />
+    </StudioExperienceProvider>
+  );
+}
+
+function PageShellSkeleton() {
+  return (
+    <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-16 sm:px-6 animate-pulse">
+      <div className="h-6 w-56 rounded-full bg-[#11131B]" />
+      <div className="mt-5 h-12 w-3/4 rounded-xl bg-[#11131B]" />
+      <div className="mt-4 h-6 w-2/3 rounded-lg bg-[#11131B]" />
+      <div className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {Array.from({ length: 4 }).map((_, idx) => (
+          <div
+            key={idx}
+            className="h-20 rounded-xl border border-white/[0.06] bg-[#11131B]"
+          />
+        ))}
+      </div>
+      <div className="mt-12 h-14 rounded-xl border border-white/[0.06] bg-[#11131B]" />
+      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 3 }).map((_, idx) => (
+          <div
+            key={idx}
+            className="h-56 rounded-xl border border-white/[0.06] bg-[#11131B]"
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <div className="flex min-h-screen flex-col">
+      <Suspense fallback={<PageShellSkeleton />}>
+        <StudioShell />
+      </Suspense>
     </div>
   );
 }
